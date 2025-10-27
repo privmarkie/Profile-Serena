@@ -1,0 +1,252 @@
+/* === Reset dasar === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    background-color: #f3f2ef;
+    color: #1d2226;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* === Header === */
+header {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    width: 90%;
+    margin: 20px auto;
+    position: relative;
+}
+
+.header-banner {
+    width: 100%;
+    height: 100px;
+    background-image: url("header.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.profile-info {
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    padding: 10px 20px 16px 20px;
+    margin-top: -45px;
+}
+
+.profile-info img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.profile-text {
+    margin-left: 16px;
+    margin-top: 10px;
+}
+
+.profile-text h1 {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+    color: #1d2226;
+}
+
+/* === Layout utama (desktop default) === */
+.main-container {
+    width: 90%;
+    margin: 40px auto;
+    overflow: auto;
+    min-height: calc(100vh - 180px);
+}
+
+.main-container::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Navigasi kiri */
+nav {
+    float: left;
+    width: 20%;
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid #ddd;
+}
+
+nav ul { list-style: none; }
+nav li { margin-bottom: 10px; }
+
+nav a {
+    display: block;
+    text-decoration: none;
+    color: #0a66c2;
+    font-weight: 500;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover { background-color: #e8f3ff; }
+nav a.active { background-color: #0a66c2; color: white; font-weight: 600; }
+
+/* Section utama */
+section {
+    float: left;
+    width: 50%;
+    background: #fff;
+    border-radius: 10px;
+    padding: 28px;
+    margin-left: 2%;
+    border: 1px solid #ddd;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #0a66c2;
+    margin-bottom: 16px;
+    font-size: 1.4rem;
+    border-bottom: 2px solid #0a66c2;
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+.section-content ul {
+    list-style: disc;
+    padding-left: 20px;
+    text-align: left;
+}
+
+/* Aside kanan */
+aside {
+    float: left;
+    width: 25%;
+    background: #fff;
+    border-radius: 10px;
+    padding: 22px;
+    margin-left: 2%;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+aside h3 {
+    color: #0a66c2;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+aside ul {
+    list-style-type: square;
+    padding-left: 20px;
+    text-align: left;
+}
+
+/* Footer */
+footer {
+    background-color: #fff;
+    color: #555;
+    padding: 25px 0;
+    border-top: 1px solid #ddd;
+    margin-top: 40px;
+}
+
+.footer-content {
+    width: 90%;
+    margin: 0 auto;
+    overflow: auto;
+}
+
+.footer-content .social-media {
+    float: left;
+    text-align: left;
+    width: 30%;
+    line-height: 1.8;
+}
+
+.footer-content .copyright {
+    float: left;
+    width: 40%;
+    text-align: center;
+    line-height: 1.8;
+    font-size: 0.9rem;
+}
+
+.footer-content .site-info {
+    float: right;
+    text-align: right;
+    width: 30%;
+    line-height: 1.8;
+}
+
+footer strong { color: #0a66c2; }
+
+/* === Responsive === */
+
+/* Tablet landscape fix: nav & section sejajar, aside di bawah */
+@media only screen and (min-width: 769px) and (max-width: 1024px) {
+    .main-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2%;
+    }
+    nav {
+        flex: 1 1 25%;
+        float: none;
+    }
+    section {
+        flex: 1 1 70%;
+        float: none;
+    }
+    aside {
+        flex: 1 1 100%;
+        float: none;
+        margin-top: 20px;
+    }
+}
+
+/* Mobile: semua satu kolom */
+@media (max-width: 768px) {
+    nav, section, aside {
+        width: 100%;
+        margin: 0 0 15px 0;
+        float: none;
+    }
+
+    header h1 {
+        text-align: center;
+        font-size: 1.4rem;
+    }
+
+    .profile-info {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-top: -60px;
+    }
+
+    .profile-text {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    .footer-content div {
+        width: 100%;
+        text-align: center;
+        float: none;
+        margin-bottom: 10px;
+    }
+}

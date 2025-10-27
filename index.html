@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== Header ===== -->
+    <header>
+        <div class="header-banner"></div>
+        <div class="profile-info">
+            <img src="profil.jpg" alt="Foto Profil">
+            <div class="profile-text">
+                <h1>Serena Mariana Lalang Puling</h1>
+                <p>Mahasiswa Sistem Informasi | Universitas Pembangunan Jaya</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Konten Utama ===== -->
+    <main class="main-container">
+        <nav>
+            <ul>
+                <li><a href="#biodata" data-section="biodata" class="active">Biodata</a></li>
+                <li><a href="#pendidikan" data-section="pendidikan">Pendidikan</a></li>
+                <li><a href="#pengalaman" data-section="pengalaman">Pengalaman</a></li>
+                <li><a href="#keahlian" data-section="keahlian">Keahlian</a></li>
+                <li><a href="#publikasi" data-section="publikasi">Publikasi</a></li>
+            </ul>
+        </nav>
+
+        <section id="content">
+
+    <!-- ===== Biodata ===== -->
+    <div class="section-content" id="biodata">
+        <h2>Biodata</h2>
+        <div class="biodata-info">
+            <p><strong>NIM:</strong> 2024081021</p>
+            <p><strong>Nama:</strong> Serena Mariana Lalang Puling</p>
+            <p><strong>Tempat, Tanggal Lahir:</strong> Tangerang, 12 September 2006</p>
+            <p><strong>Email:</strong> serenamariana.lp@gmail.com</p>
+            <p><strong>No. Telepon:</strong> 085718873283</p>
+            <p><strong>Alamat:</strong> Tangerang Selatan, Banten</p>
+            <p><strong>Agama:</strong> Kristen</p>
+        </div>
+    </div>
+
+    <!-- ===== Pendidikan ===== -->
+    <div class="section-content" id="pendidikan">
+        <h2>Pendidikan</h2>
+        <ul>
+            <li><strong>Pembangunan Jaya University</strong> — S1 Sistem Informasi (2024–Sekarang)</li>
+            <li><strong>SMA Yadika 6 Pondok Aren</strong> — Ilmu Sosial (2021–2024)</li>
+        </ul>
+    </div>
+
+    <!-- ===== Pengalaman ===== -->
+    <div class="section-content" id="pengalaman">
+        <h2>Pengalaman</h2>
+        <ul>
+            <li><strong>Mentor Pelatihan Python (2025)</strong> — Membimbing mahasiswa tingkat awal dalam pelatihan Python.</li>
+            <li><strong>Mentor Pembekalan Internal HIMASIF (2025)</strong> — Memberikan materi & simulasi Teams dan OneDrive.</li>
+            <li><strong>Mahasiswa Berprestasi Akademik (2025)</strong> — Penghargaan tingkat program studi FTD UPJ.</li>
+            <li><strong>Mentor DiscusSIF (2025)</strong> — membimbing mahasiswa tingkat awal dalam mata kuliah Aljabar.</li>
+        </ul>
+    </div>
+
+    <!-- ===== Keahlian ===== -->
+    <div class="section-content" id="keahlian">
+        <h2>Keahlian</h2>
+        <ul>
+            <li>Kepemimpinan & kerja tim</li>
+            <li>Public speaking & komunikasi interpersonal</li>
+            <li>Manajemen acara & koordinasi teknis</li>
+            <li>Microsoft Teams & OneDrive (kolaborasi digital)</li>
+            <li>Adaptif dan problem solving cepat</li>
+            <li>UI/UX & sistem informasi dasar</li>
+        </ul>
+    </div>
+
+    <!-- ===== Publikasi ===== -->
+    <div class="section-content" id="publikasi">
+        <h2>Publikasi</h2>
+        <ul>
+            <li><strong>PKM</strong> — BONE (Bottle For Benefit) (2024)</li>
+            <li><strong>KOMPASIANA</strong> — Pertimbangan Agama dalam Preferensi Pemungutan Suara di SMA Yadika 6 (2025)</li>
+        </ul>
+    </div>
+
+</section>
+
+
+        <!-- ===== Aside / Hobi ===== -->
+        <aside>
+            <h3>Hobi</h3>
+            <ul>
+                <li>Menulis & membuat konten kreatif</li>
+                <li>Desain grafis dan UI sederhana</li>
+                <li>Mengikuti kepanitiaan event formal & non formal</li>
+                <li>Olahraga ringan seperti jogging</li>
+                <li>Mengikuti seminar dan pelatihan pengembangan diri</li>
+            </ul>
+        </aside>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-media">
+                <p>Instagram : @srn_mlp</p>
+                <p>GitHub : @privmarkie</p>
+                <p>LinkedIn : @Serena Mariana Lalang Puling</p>
+            </div>
+            <div class="copyright">
+                <p>© 2025 Serena Mariana Lalang Puling</p>
+            </div>
+            <div class="site-info">
+                <p><strong>Serena's Profile</strong></p>
+                <p>Building the Future, One System at a Time</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JavaScript ===== -->
+    <script>
+    /* Fungsi tampilkan konten dinamis */
+    function tampilkanBagian(id) {
+        var bagian = document.getElementsByClassName("section-content");
+        for (var i = 0; i < bagian.length; i++) {
+            bagian[i].style.display = "none";
+        }
+        document.getElementById(id).style.display = "block";
+
+        var link = document.getElementsByTagName("a");
+        for (var j = 0; j < link.length; j++) {
+            link[j].classList.remove("active");
+        }
+        for (var k = 0; k < link.length; k++) {
+            if (link[k].getAttribute("data-section") === id) {
+                link[k].classList.add("active");
+            }
+        }
+    }
+
+    /* Samakan tinggi section dengan nav hanya di desktop */
+    function samakanTinggiBox() {
+        var nav = document.querySelector("nav");
+        var section = document.querySelector("section");
+        if (!nav || !section) return;
+
+        if (window.innerWidth >= 1200) {
+            section.style.height = nav.offsetHeight + "px";
+        } else {
+            section.style.height = "auto";
+        }
+    }
+
+    window.onload = function() {
+        var tautan = document.querySelectorAll("a[data-section]");
+        tautan.forEach(function(a) {
+            a.onclick = function() {
+                tampilkanBagian(this.getAttribute("data-section"));
+                samakanTinggiBox();
+                return false;
+            };
+        });
+        tampilkanBagian("biodata");
+        samakanTinggiBox();
+    };
+
+    window.onresize = samakanTinggiBox;
+    </script>
+
+</body>
+</html>
